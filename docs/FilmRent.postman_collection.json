@@ -1,0 +1,349 @@
+{
+  "info": {
+    "_postman_id": "a7f3c8b2-4e11-4d9a-9a10-filmrent2026v1",
+    "name": "FilmRent API — Etap 3 (v1.0.0)",
+    "description": "Kolekcja Postman dla systemu wypożyczalni filmów FilmRent (Marcel Szweda 280097, Franciszek Waliduda 284165).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "0. Healthcheck",
+      "item": [
+        {
+          "name": "Root Status",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/"
+          }
+        },
+        {
+          "name": "Health Probe",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Autoryzacja i Użytkownicy",
+      "item": [
+        {
+          "name": "Rejestracja Operatora",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pracownik@filmrent.pl\",\n  \"password\": \"StrongPass123!\",\n  \"full_name\": \"Jan Pracownik\",\n  \"role\": \"PRACOWNIK\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/auth/register"
+          }
+        },
+        {
+          "name": "Logowanie (JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access_token) { pm.collectionVariables.set('token', data.access_token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "menedzer@filmrent.pl",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Menedzer1234!",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Profil Zalogowanego Użytkownika",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/users/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Zarządzanie Klientami",
+      "item": [
+        {
+          "name": "Lista Klientów",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/klienci/?szukaj="
+          }
+        },
+        {
+          "name": "Rejestracja Klienta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"imie\": \"Piotr\",\n  \"nazwisko\": \"Zieliński\",\n  \"email\": \"piotr.zielinski@example.com\",\n  \"telefon\": \"+48 505 606 707\",\n  \"limit_wypozyczen\": 5\n}"
+            },
+            "url": "{{base_url}}/api/v1/klienci/"
+          }
+        },
+        {
+          "name": "Historia Wypożyczeń Klienta",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/klienci/1/wypozyczenia"
+          }
+        },
+        {
+          "name": "Aktualizacja Limitu / Blokady",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit_wypozyczen\": 6,\n  \"czy_zablokowany\": false\n}"
+            },
+            "url": "{{base_url}}/api/v1/klienci/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Katalog, Słowniki i Egzemplarze",
+      "item": [
+        {
+          "name": "Kategorie Cenowe (Lista)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/katalog/kategorie"
+          }
+        },
+        {
+          "name": "Typy Nośników (Lista)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/katalog/nosniki"
+          }
+        },
+        {
+          "name": "Filmy (Wyszukiwanie)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/katalog/filmy?tylko_dostepne=false"
+          }
+        },
+        {
+          "name": "Szczegóły Filmu",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/katalog/filmy/1"
+          }
+        },
+        {
+          "name": "Dodaj Film",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tytul\": \"Interstellar\",\n  \"rok_premiery\": 2014,\n  \"id_kategoria\": 2,\n  \"gatunki_ids\": [1],\n  \"rezyserzy_ids\": [1],\n  \"aktorzy_ids\": []\n}"
+            },
+            "url": "{{base_url}}/api/v1/katalog/filmy"
+          }
+        },
+        {
+          "name": "Import Filmów z Zewnętrznego API (iTunes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zapytanie\": \"Blade Runner\",\n  \"limit\": 3,\n  \"id_kategoria\": 2\n}"
+            },
+            "url": "{{base_url}}/api/v1/katalog/import-zewnetrzny"
+          }
+        },
+        {
+          "name": "Lista Egzemplarzy",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/katalog/egzemplarze?tylko_dostepne=true"
+          }
+        },
+        {
+          "name": "Rejestracja Egzemplarza",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_film\": 1,\n  \"id_typ_nosnika\": 2,\n  \"kod_kreskowy\": \"FR-BR-00999\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/katalog/egzemplarze"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Transakcje Biznesowe (T1, T2, Rezerwacje, Kary)",
+      "item": [
+        {
+          "name": "Lista Wypożyczeń",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/transakcje/wypozyczenia?tylko_aktywne=true"
+          }
+        },
+        {
+          "name": "T1: Rejestracja Wypożyczenia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_klient\": 1,\n  \"kod_kreskowy\": \"FR-BR-00112\",\n  \"liczba_dni\": 3,\n  \"z_rezerwacji\": false\n}"
+            },
+            "url": "{{base_url}}/api/v1/transakcje/wypozyczenie"
+          }
+        },
+        {
+          "name": "T2: Zwrot Nośnika i Kara 1:1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kod_kreskowy\": \"FR-BR-00112\",\n  \"czy_uszkodzony\": false\n}"
+            },
+            "url": "{{base_url}}/api/v1/transakcje/zwrot"
+          }
+        },
+        {
+          "name": "Rezerwacja Egzemplarza",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/transakcje/rezerwacja/FR-4K-00113"
+          }
+        },
+        {
+          "name": "Anulowanie Rezerwacji",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/v1/transakcje/rezerwacja/FR-4K-00113"
+          }
+        },
+        {
+          "name": "Lista Opłat Karnych",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/transakcje/kary?tylko_nieoplacone=true"
+          }
+        },
+        {
+          "name": "Opłać Karę",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/v1/transakcje/kary/1/oplac"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Raporty Analityczne (T3)",
+      "item": [
+        {
+          "name": "T3: Ranking Popularności i Przychodów",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/raporty/popularnosc?min_wypozyczen=1"
+          }
+        },
+        {
+          "name": "Monitoring Zaległych Zwrotów i Kar",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/v1/raporty/zaleglosci"
+          }
+        }
+      ]
+    }
+  ]
+}
