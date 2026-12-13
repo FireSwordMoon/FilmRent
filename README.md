@@ -1,4 +1,4 @@
-# FilmRent — Backend REST API (Etap 3)
+# FilmRent — Backend REST API
 
 System zarządzania wypożyczalnią filmów (**Politechnika Wrocławska — Bazy Danych**).  
 Autorzy: **Marcel Szweda (280097)**, **Franciszek Waliduda (284165)**.
