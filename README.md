@@ -1,13 +1,12 @@
 # FilmRent — Backend REST API
 
-System zarządzania wypożyczalnią filmów (**Politechnika Wrocławska — Bazy Danych**).  
-Autorzy: **Marcel Szweda (280097)**, **Franciszek Waliduda (284165)**.
+System zarządzania wypożyczalnią filmów
 
 ---
 
 ## 1. Architektura i Stos Technologiczny
 
-Backend został zaprojektowany w trójwarstwowej architekturze (Routing API → Serwisy Biznesowe → Modele ORM SQLAlchemy 2.0) w pełnej zgodności ze schematem **11 tabel w 3. postaci normalnej (3NF)** z Etapu 2:
+Backend został zaprojektowany w trójwarstwowej architekturze (Routing API → Serwisy Biznesowe → Modele ORM SQLAlchemy 2.0)
 
 - **Framework:** FastAPI + Uvicorn
 - **ORM & Migracje:** SQLAlchemy 2.0 + Alembic
@@ -98,9 +97,9 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-### Konfiguracja lokalnego PostgreSQL 16 (bez Dockera)
+### Konfiguracja lokalnego PostgreSQL 16
 
-1. **Zainstaluj PostgreSQL 16** (na Windowsie przez instalator PostgreSQL lub w WSL2 Ubuntu):
+1. **Instalacja PostgreSQL 16**
    - **WSL2 / Ubuntu:**
      ```bash
      sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib
@@ -112,12 +111,10 @@ cp .env.example .env
    CREATE DATABASE filmrent_db OWNER filmrent_user;
    CREATE DATABASE filmrent_test_db OWNER filmrent_user;
    ```
-   *(Na Windowsie możesz wykonać te 3 polecenia w `SQL Shell (psql)` lub w **pgAdmin**; na Ubuntu przez `sudo -u postgres psql -c "..."`.)*
 3. **Załaduj schemat 11 tabel, triggerów, widoków i procedur:**
    ```bash
    PGPASSWORD=filmrent_password psql -h localhost -U filmrent_user -d filmrent_db -f sql/init_db.sql
    ```
-   *(Alternatywnie na Windowsie w PowerShell: `$env:PGPASSWORD="filmrent_password"; psql -h localhost -U filmrent_user -d filmrent_db -f sql\init_db.sql`)*
 
 ### Zasilenie bazy, uruchomienie serwera i testy
 ```bash
