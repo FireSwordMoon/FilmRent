@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "a7f3c8b2-4e11-4d9a-9a10-filmrent2026v1",
-    "name": "FilmRent API — Etap 3 (v1.0.0)",
-    "description": "Kolekcja Postman dla systemu wypożyczalni filmów FilmRent (Marcel Szweda 280097, Franciszek Waliduda 284165).",
+    "name": "FilmRent API — Etap 3",
+    "description": "Kolekcja Postman wypożyczalni filmów FilmRent.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
