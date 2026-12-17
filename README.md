@@ -87,7 +87,7 @@ Dodatkowo w `sql/init_db.sql` znajdują się:
 
 ---
 
-## 4. Uruchomienie Lokalnie
+## 4. Uruchomienie Lokalne
 
 ### Instalacja zależności
 ```bash
@@ -105,13 +105,13 @@ cp .env.example .env
      sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib
      sudo service postgresql start
      ```
-2. **Utwórz użytkownika, bazę główną (`filmrent_db`) oraz bazę testową (`filmrent_test_db`):**
+2. **Utworzenie użytkownika, bazy głównej (`filmrent_db`) oraz bazy testowej (`filmrent_test_db`):**
    ```sql
    CREATE USER filmrent_user WITH PASSWORD 'filmrent_password';
    CREATE DATABASE filmrent_db OWNER filmrent_user;
    CREATE DATABASE filmrent_test_db OWNER filmrent_user;
    ```
-3. **Załaduj schemat 11 tabel, triggerów, widoków i procedur:**
+3. **Załadowanie schematu 11 tabel, triggerów, widoków i procedur:**
    ```bash
    PGPASSWORD=filmrent_password psql -h localhost -U filmrent_user -d filmrent_db -f sql/init_db.sql
    ```
@@ -123,7 +123,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - ReDoc: `http://127.0.0.1:8000/redoc`
-- Kolekcja Postman: zaimportuj [docs/FilmRent.postman_collection.json](docs/FilmRent.postman_collection.json)
+- Kolekcja Postman: import [docs/FilmRent.postman_collection.json](docs/FilmRent.postman_collection.json)
 - Wymuszenie autoryzacji JWT/RBAC na wszystkich endpointach biznesowych: ustaw `REQUIRE_AUTH=true` w `.env`.
 
 ### Testy automatyczne
