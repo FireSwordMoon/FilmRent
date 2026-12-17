@@ -1,4 +1,4 @@
-"""Database seeding script for FilmRent (11-table 3NF schema)."""
+"""Database seeding script FilmRent"""
 
 from datetime import date, timedelta
 from decimal import Decimal
